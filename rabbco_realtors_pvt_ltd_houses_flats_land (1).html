@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rabbco Realtors Pvt. Ltd. — Houses, Flats & Land</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef7f4',
+              100: '#d5ece4',
+              200: '#aed9cb',
+              600: '#16654e',
+              700: '#0f4c3a',
+              800: '#0b3b2c',
+              900: '#08291f',
+            },
+            brass: {
+              400: '#dca345',
+              500: '#c88a2e',
+              600: '#a8701f',
+            },
+            surface: '#f8f7f4',
+            ink: '#1a1f1c',
+            muted: '#5a6560',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f8f7f4;
+      color: #1a1f1c;
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    }
+    .hero-bg {
+      background: linear-gradient(135deg, #08291f 0%, #0f4c3a 55%, #165f4a 100%);
+    }
+    input[type="range"] {
+      accent-color: #0f4c3a;
+    }
+    .card-hover {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -14px rgba(15, 76, 58, 0.16);
+    }
+    @media (max-width: 640px) {
+      .hero-bg {
+        background: linear-gradient(160deg, #08291f 0%, #0f4c3a 100%);
+      }
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-brand-700 flex items-center justify-center shadow-sm">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 text-brass-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20h14V9.5" />
+              <path d="M9.5 20v-5.5h5V20" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-bold text-ink text-sm sm:text-base tracking-tight">Rabbco Realtors</div>
+            <div class="text-[11px] font-medium text-muted tracking-wide uppercase">Pvt. Ltd.</div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
+          <a href="#home" class="hover:text-brand-700 transition-colors" data-i18n="nav_home">Home</a>
+          <a href="#properties" class="hover:text-brand-700 transition-colors" data-i18n="nav_properties">Properties</a>
+          <a href="#sell" class="hover:text-brand-700 transition-colors" data-i18n="nav_sell">Sell Property</a>
+          <a href="#services" class="hover:text-brand-700 transition-colors" data-i18n="nav_services">Services</a>
+          <a href="#calculator" class="hover:text-brand-700 transition-colors" data-i18n="nav_calc">EMI Calculator</a>
+          <a href="#contact" class="hover:text-brand-700 transition-colors" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <button id="langToggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold text-ink hover:bg-stone-100 transition-colors whitespace-nowrap" aria-label="Toggle language">
+            हिं / EN
+          </button>
+          <button id="shortlistBtn" type="button" class="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 hover:bg-brand-100 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+            <i data-lucide="heart" class="w-4 h-4"></i>
+            <span class="hidden sm:inline" data-i18n="nav_saved">Saved</span>
+            <span id="shortlistCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-brand-700 text-white text-[11px] font-bold">0</span>
+          </button>
+          <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-ink hover:bg-stone-100 transition-colors" aria-label="Open menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-stone-100 space-y-1">
+        <a href="#home" class="block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-stone-100 mobile-link" data-i18n="nav_home">Home</a>
+        <a href="#properties" class="block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-stone-100 mobile-link" data-i18n="nav_properties">Properties</a>
+        <a href="#sell" class="block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-stone-100 mobile-link" data-i18n="nav_sell">Sell Property</a>
+        <a href="#services" class="block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-stone-100 mobile-link" data-i18n="nav_services">Services</a>
+        <a href="#calculator" class="block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-stone-100 mobile-link" data-i18n="nav_calc">EMI Calculator</a>
+        <a href="#contact" class="block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-stone-100 mobile-link" data-i18n="nav_contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg relative overflow-hidden text-white">
+    <!-- Subtle Architectural Skyline Background SVG -->
+    <svg class="absolute right-0 bottom-0 h-full w-full lg:w-2/3 opacity-[0.09] pointer-events-none" viewBox="0 0 800 420" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true">
+      <rect x="60" y="180" width="90" height="240" fill="currentColor" />
+      <rect x="170" y="110" width="110" height="310" fill="currentColor" />
+      <rect x="300" y="150" width="80" height="270" fill="currentColor" />
+      <polygon points="410,220 495,155 580,220 580,420 410,420" fill="currentColor" />
+      <rect x="605" y="90" width="120" height="330" fill="currentColor" />
+      <rect x="740" y="200" width="60" height="220" fill="currentColor" />
+      <line x1="0" y1="360" x2="800" y2="360" stroke="currentColor" stroke-width="2" stroke-dasharray="10 8" />
+    </svg>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-brand-100 mb-5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brass-400"></i>
+          <span data-i18n="hero_badge">Rabbco Realtors Pvt. Ltd. • Patna &amp; Bihar</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] text-white" data-i18n="hero_title">
+          Buy &amp; Sell Houses, Flats and Land With Clarity.
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-brand-100/90 max-w-2xl leading-relaxed" data-i18n="hero_subtitle">
+          Direct property listings for independent houses, ready-to-move apartments, and clear-title residential plots — backed by transparent paperwork and guided site visits.
+        </p>
+      </div>
+
+      <!-- Search Card -->
+      <div class="mt-8 sm:mt-10 bg-white text-ink rounded-2xl shadow-2xl shadow-black/20 p-4 sm:p-5 max-w-5xl">
+        <div class="flex items-center gap-2 mb-4 border-b border-stone-100 pb-3">
+          <button id="modeBuyBtn" type="button" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-brand-700 text-white transition-colors" data-i18n="mode_buy">Buy Property</button>
+          <button id="modeSellBtn" type="button" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-muted hover:bg-stone-100 transition-colors" data-i18n="mode_sell">Sell Property</button>
+        </div>
+
+        <form id="heroSearchForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="heroType" class="block text-xs font-semibold text-muted mb-1" data-i18n="label_type">Property Type</label>
+            <select id="heroType" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-surface text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand-600/30">
+              <option value="all" data-i18n="opt_all_types">All Types</option>
+              <option value="house" data-i18n="opt_house">House / Villa</option>
+              <option value="flat" data-i18n="opt_flat">Flat / Apartment</option>
+              <option value="land" data-i18n="opt_land">Land / Plot</option>
+            </select>
+          </div>
+          <div>
+            <label for="heroLocation" class="block text-xs font-semibold text-muted mb-1" data-i18n="label_location">Location</label>
+            <select id="heroLocation" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-surface text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand-600/30">
+              <option value="all" data-i18n="opt_all_loc">All Locations</option>
+              <option value="Bailey Road">Bailey Road</option>
+              <option value="Danapur">Danapur</option>
+              <option value="Kankarbagh">Kankarbagh</option>
+              <option value="Boring Road">Boring Road</option>
+              <option value="Bihta">Bihta</option>
+              <option value="Phulwari Sharif">Phulwari Sharif</option>
+              <option value="Saguna More">Saguna More</option>
+              <option value="Rajendra Nagar">Rajendra Nagar</option>
+            </select>
+          </div>
+          <div>
+            <label for="heroBudget" class="block text-xs font-semibold text-muted mb-1" data-i18n="label_budget">Budget</label>
+            <select id="heroBudget" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-surface text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand-600/30">
+              <option value="all" data-i18n="opt_any_budget">Any Budget</option>
+              <option value="under40" data-i18n="opt_b1">Under ₹40 Lakh</option>
+              <option value="40to80" data-i18n="opt_b2">₹40L – ₹80L</option>
+              <option value="80to150" data-i18n="opt_b3">₹80L – ₹1.5 Cr</option>
+              <option value="over150" data-i18n="opt_b4">Above ₹1.5 Cr</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full h-11 px-5 rounded-xl bg-brass-500 hover:bg-brass-600 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              <span data-i18n="btn_search">Search Properties</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Trust Pillars -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl text-sm">
+        <div class="flex items-center gap-2.5 text-brand-100">
+          <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+            <i data-lucide="file-check-2" class="w-4 h-4 text-brass-400"></i>
+          </span>
+          <span data-i18n="pillar_1">Title &amp; Document Verification</span>
+        </div>
+        <div class="flex items-center gap-2.5 text-brand-100">
+          <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+            <i data-lucide="handshake" class="w-4 h-4 text-brass-400"></i>
+          </span>
+          <span data-i18n="pillar_2">Direct Buyer–Seller Deals</span>
+        </div>
+        <div class="flex items-center gap-2.5 text-brand-100">
+          <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+            <i data-lucide="map-pin" class="w-4 h-4 text-brass-400"></i>
+          </span>
+          <span data-i18n="pillar_3">Guided Site Visits &amp; Registry</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Properties Section -->
+  <section id="properties" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700" data-i18n="sec_prop_kicker">Featured Inventory</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1" data-i18n="sec_prop_title">Explore Houses, Flats &amp; Land</h2>
+          <p class="text-sm text-muted mt-1.5" data-i18n="sec_prop_note">Sample listings shown for preview — replace with live Rabbco Realtors inventory anytime.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 sm:flex-none min-w-[190px]">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="keywordInput" type="text" placeholder="Search area or title..." class="w-full h-10 pl-9 pr-3 rounded-xl border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+          </div>
+          <select id="sortSelect" class="h-10 px-3 rounded-xl border border-stone-200 bg-white text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand-600/30">
+            <option value="featured" data-i18n="sort_featured">Sort: Featured</option>
+            <option value="price_asc" data-i18n="sort_asc">Price: Low to High</option>
+            <option value="price_desc" data-i18n="sort_desc">Price: High to Low</option>
+            <option value="area_desc" data-i18n="sort_area">Area: Largest First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Tabs + Count -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div id="categoryTabs" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-tab px-4 py-2 rounded-full text-sm font-semibold bg-brand-700 text-white transition-colors" data-i18n="tab_all">All Properties</button>
+          <button type="button" data-filter="house" class="filter-tab px-4 py-2 rounded-full text-sm font-semibold bg-white border border-stone-200 text-ink hover:border-brand-600 transition-colors" data-i18n="tab_house">Houses</button>
+          <button type="button" data-filter="flat" class="filter-tab px-4 py-2 rounded-full text-sm font-semibold bg-white border border-stone-200 text-ink hover:border-brand-600 transition-colors" data-i18n="tab_flat">Flats</button>
+          <button type="button" data-filter="land" class="filter-tab px-4 py-2 rounded-full text-sm font-semibold bg-white border border-stone-200 text-ink hover:border-brand-600 transition-colors" data-i18n="tab_land">Land &amp; Plots</button>
+        </div>
+        <div class="flex items-center gap-3 text-sm text-muted">
+          <span id="resultsCount">Showing 8 properties</span>
+          <button id="resetFiltersBtn" type="button" class="hidden text-brand-700 font-semibold hover:underline" data-i18n="btn_reset">Reset filters</button>
+        </div>
+      </div>
+
+      <!-- Listings Grid -->
+      <div id="listingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-stone-200">
+        <div class="w-12 h-12 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-bold text-ink" data-i18n="empty_title">No matching properties found</h3>
+        <p class="text-sm text-muted mt-1" data-i18n="empty_desc">Try changing your location, budget, or property type filter.</p>
+        <button id="emptyResetBtn" type="button" class="mt-4 px-5 py-2 rounded-xl bg-brand-700 text-white text-sm font-semibold hover:bg-brand-800 transition-colors" data-i18n="btn_show_all">Show All Properties</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sell Your Property Section -->
+  <section id="sell" class="py-14 sm:py-20 bg-white border-y border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-brass-600" data-i18n="sell_kicker">For Property Owners</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1" data-i18n="sell_title">Sell Your House, Flat or Land Faster</h2>
+          <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed" data-i18n="sell_desc">
+            List your property with Rabbco Realtors Pvt. Ltd. to reach genuine buyers. Share the basic details below to add your property directly to this listing board and connect with our team.
+          </p>
+          <div class="mt-6 space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-ink" data-i18n="sell_step1_t">Clean Presentation</div>
+                <div class="text-xs text-muted mt-0.5" data-i18n="sell_step1_d">Clear area, facing, price, and ownership details attract serious inquiries.</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-ink" data-i18n="sell_step2_t">Verified Buyer Visits</div>
+                <div class="text-xs text-muted mt-0.5" data-i18n="sell_step2_d">We schedule appointments only with interested, pre-screened buyers.</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <i data-lucide="scroll-text" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-ink" data-i18n="sell_step3_t">Smooth Documentation</div>
+                <div class="text-xs text-muted mt-0.5" data-i18n="sell_step3_d">Support from sale agreement through registry and handover.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="sellPropertyForm" class="bg-surface rounded-2xl border border-stone-200 p-5 sm:p-7 space-y-4">
+            <h3 class="text-lg font-bold text-ink" data-i18n="sell_form_title">Submit Property Details</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sellTitle" class="block text-xs font-semibold text-muted mb-1" data-i18n="sf_title">Property Title *</label>
+                <input id="sellTitle" required type="text" placeholder="e.g., 3BHK East-Facing House" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+              <div>
+                <label for="sellType" class="block text-xs font-semibold text-muted mb-1" data-i18n="label_type">Property Type *</label>
+                <select id="sellType" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-600/30">
+                  <option value="house" data-i18n="opt_house">House / Villa</option>
+                  <option value="flat" data-i18n="opt_flat">Flat / Apartment</option>
+                  <option value="land" data-i18n="opt_land">Land / Plot</option>
+                </select>
+              </div>
+              <div>
+                <label for="sellLocation" class="block text-xs font-semibold text-muted mb-1" data-i18n="label_location">Location *</label>
+                <input id="sellLocation" required type="text" placeholder="e.g., Danapur, Patna" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+              <div>
+                <label for="sellPrice" class="block text-xs font-semibold text-muted mb-1" data-i18n="sf_price">Expected Price (in ₹ Lakh) *</label>
+                <input id="sellPrice" required type="number" min="1" step="0.5" placeholder="e.g., 65" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+              <div>
+                <label for="sellArea" class="block text-xs font-semibold text-muted mb-1" data-i18n="sf_area">Total Area (sq. ft.) *</label>
+                <input id="sellArea" required type="number" min="100" step="10" placeholder="e.g., 1450" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+              <div>
+                <label for="sellPhone" class="block text-xs font-semibold text-muted mb-1" data-i18n="sf_phone">Owner Phone *</label>
+                <input id="sellPhone" required type="tel" placeholder="+91 98XXX XXXXX" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+            </div>
+            <div>
+              <label for="sellDesc" class="block text-xs font-semibold text-muted mb-1" data-i18n="sf_desc">Key Details (BHK, facing, road width, etc.)</label>
+              <textarea id="sellDesc" rows="2" placeholder="Describe nearby landmarks, parking, road width, or title status..." class="w-full p-3 rounded-xl border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm inline-flex items-center gap-2 transition-colors shadow-sm">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span data-i18n="sf_submit">Publish Listing</span>
+              </button>
+              <span class="text-xs text-muted" data-i18n="sf_local_note">Added immediately to the catalog above for preview.</span>
+            </div>
+            <div id="sellConfirmation" class="hidden p-3.5 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-800 flex items-center justify-between gap-3">
+              <span id="sellConfirmText"></span>
+              <a href="#properties" class="font-bold underline shrink-0" data-i18n="sf_view_live">View Listing</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-700" data-i18n="srv_kicker">What We Do</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1" data-i18n="srv_title">Complete Real Estate Support</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl border border-stone-200 p-6">
+          <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mb-4">
+            <i data-lucide="home" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-ink text-base" data-i18n="srv_1_t">Houses &amp; Duplexes</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed" data-i18n="srv_1_d">Buy or sell independent homes, newly built duplexes, and family bungalows across established colonies.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-stone-200 p-6">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-brass-600 flex items-center justify-center mb-4">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-ink text-base" data-i18n="srv_2_t">Flats &amp; Apartments</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed" data-i18n="srv_2_d">Ready-to-move 2BHK &amp; 3BHK apartments and gated society flats with parking, lift, and security.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-stone-200 p-6">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <i data-lucide="map" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-ink text-base" data-i18n="srv_3_t">Land &amp; Plots</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed" data-i18n="srv_3_d">Residential and investment plots with wide approach roads, clear demarcation, and verified boundaries.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-stone-200 p-6">
+          <div class="w-11 h-11 rounded-xl bg-stone-100 text-ink flex items-center justify-center mb-4">
+            <i data-lucide="stamp" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-ink text-base" data-i18n="srv_4_t">Registry &amp; Guidance</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed" data-i18n="srv_4_d">Step-by-step support for legal checks, sale deeds, stamp duty estimates, and mutation follow-ups.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMI Calculator Section -->
+  <section id="calculator" class="py-14 sm:py-20 bg-white border-y border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-700" data-i18n="calc_kicker">Plan Your Budget</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1" data-i18n="calc_title">Home Loan EMI Calculator</h2>
+        <p class="text-sm text-muted mt-1.5" data-i18n="calc_desc">Estimate your monthly payment before booking a house, flat, or plot.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 bg-surface rounded-2xl border border-stone-200 p-6 space-y-6">
+          <!-- Property Price -->
+          <div>
+            <div class="flex items-center justify-between text-sm mb-2">
+              <label for="calcPrice" class="font-semibold text-ink" data-i18n="calc_price">Property Price</label>
+              <span id="calcPriceVal" class="font-bold text-brand-700">₹60,00,000</span>
+            </div>
+            <input id="calcPrice" type="range" min="1000000" max="30000000" step="100000" value="6000000" class="w-full" />
+            <div class="flex justify-between text-[11px] text-muted mt-1"><span>₹10L</span><span>₹1.5 Cr</span><span>₹3 Cr</span></div>
+          </div>
+
+          <!-- Down Payment -->
+          <div>
+            <div class="flex items-center justify-between text-sm mb-2">
+              <label for="calcDown" class="font-semibold text-ink" data-i18n="calc_down">Down Payment (%)</label>
+              <span id="calcDownVal" class="font-bold text-brand-700">20% (₹12,00,000)</span>
+            </div>
+            <input id="calcDown" type="range" min="10" max="70" step="5" value="20" class="w-full" />
+            <div class="flex justify-between text-[11px] text-muted mt-1"><span>10%</span><span>40%</span><span>70%</span></div>
+          </div>
+
+          <!-- Interest Rate -->
+          <div>
+            <div class="flex items-center justify-between text-sm mb-2">
+              <label for="calcRate" class="font-semibold text-ink" data-i18n="calc_rate">Interest Rate (% p.a.)</label>
+              <span id="calcRateVal" class="font-bold text-brand-700">8.75%</span>
+            </div>
+            <input id="calcRate" type="range" min="6.5" max="13" step="0.25" value="8.75" class="w-full" />
+            <div class="flex justify-between text-[11px] text-muted mt-1"><span>6.5%</span><span>9.5%</span><span>13%</span></div>
+          </div>
+
+          <!-- Tenure -->
+          <div>
+            <div class="flex items-center justify-between text-sm mb-2">
+              <label for="calcTenure" class="font-semibold text-ink" data-i18n="calc_tenure">Loan Tenure (Years)</label>
+              <span id="calcTenureVal" class="font-bold text-brand-700">20 yrs</span>
+            </div>
+            <input id="calcTenure" type="range" min="5" max="30" step="1" value="20" class="w-full" />
+            <div class="flex justify-between text-[11px] text-muted mt-1"><span>5 yrs</span><span>15 yrs</span><span>30 yrs</span></div>
+          </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="lg:col-span-5 bg-brand-800 text-white rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-brand-200" data-i18n="calc_monthly">Estimated Monthly EMI</div>
+            <div id="calcEmi" class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5">₹42,418</div>
+            <p class="text-xs text-brand-200/80 mt-1" data-i18n="calc_approx">Indicative calculation; actual bank terms may vary.</p>
+
+            <!-- Stacked Bar Visual -->
+            <div class="mt-6">
+              <div class="h-3.5 w-full rounded-full overflow-hidden bg-white/15 flex">
+                <div id="principalBar" class="h-full bg-brand-200 transition-all duration-300" style="width: 47%"></div>
+                <div id="interestBar" class="h-full bg-brass-400 transition-all duration-300" style="width: 53%"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs mt-2.5">
+                <span class="flex items-center gap-1.5 text-brand-100"><span class="w-2.5 h-2.5 rounded-sm bg-brand-200 inline-block"></span><span data-i18n="calc_principal">Principal</span></span>
+                <span class="flex items-center gap-1.5 text-brand-100"><span class="w-2.5 h-2.5 rounded-sm bg-brass-400 inline-block"></span><span data-i18n="calc_interest">Total Interest</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/15 space-y-3 text-sm">
+            <div class="flex justify-between">
+              <span class="text-brand-200" data-i18n="calc_loan_amt">Loan Amount</span>
+              <span id="calcPrincipalOut" class="font-bold">₹48,00,000</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-brand-200" data-i18n="calc_interest_out">Total Interest</span>
+              <span id="calcInterestOut" class="font-bold">₹53,80,418</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-white/10">
+              <span class="text-white font-semibold" data-i18n="calc_total">Total Payable</span>
+              <span id="calcTotalOut" class="font-extrabold text-brass-400">₹1,01,80,418</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-700" data-i18n="cnt_kicker">Get In Touch</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1" data-i18n="cnt_title">Talk to Rabbco Realtors Pvt. Ltd.</h2>
+            <p class="text-sm text-muted mt-2 leading-relaxed" data-i18n="cnt_desc">
+              Looking to buy your next home, flat, or plot — or want a fair valuation to sell? Reach out to schedule a callback or site visit.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="bg-white rounded-xl border border-stone-200 p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <div class="text-xs font-semibold text-muted" data-i18n="cnt_office_lbl">Office Location</div>
+                  <div class="text-sm font-bold text-ink">12 Chakan, Gaya, Bihar 804404</div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-stone-200 p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <div class="text-xs font-semibold text-muted" data-i18n="cnt_phone_lbl">Phone / WhatsApp</div>
+                  <div class="text-sm font-bold text-ink">+91 8251856842</div>
+                </div>
+              </div>
+              <button type="button" data-copy="+91 8251856842" class="copy-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-ink transition-colors" data-i18n="btn_copy">Copy</button>
+            </div>
+            <div class="bg-white rounded-xl border border-stone-200 p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <div class="text-xs font-semibold text-muted" data-i18n="cnt_email_lbl">Email</div>
+                  <div class="text-sm font-bold text-ink break-all">gulamrabbani1012@gmail.com</div>
+                </div>
+              </div>
+              <button type="button" data-copy="gulamrabbani1012@gmail.com" class="copy-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-ink transition-colors" data-i18n="btn_copy">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 space-y-4 shadow-sm">
+            <h3 class="text-lg font-bold text-ink" data-i18n="cnt_form_title">Send an Inquiry</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cntName" class="block text-xs font-semibold text-muted mb-1" data-i18n="cf_name">Full Name *</label>
+                <input id="cntName" required type="text" placeholder="Your name" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+              <div>
+                <label for="cntPhone" class="block text-xs font-semibold text-muted mb-1" data-i18n="cf_phone">Phone Number *</label>
+                <input id="cntPhone" required type="tel" placeholder="+91 98XXX XXXXX" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+            </div>
+            <div>
+              <label for="cntTopic" class="block text-xs font-semibold text-muted mb-1" data-i18n="cf_topic">I want to...</label>
+              <select id="cntTopic" class="w-full h-11 px-3 rounded-xl border border-stone-200 bg-surface text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-600/30">
+                <option value="buy" data-i18n="cf_opt_buy">Buy a House, Flat or Land</option>
+                <option value="sell" data-i18n="cf_opt_sell">Sell my Property</option>
+                <option value="visit" data-i18n="cf_opt_visit">Schedule a Site Visit</option>
+                <option value="general" data-i18n="cf_opt_gen">General Consultation</option>
+              </select>
+            </div>
+            <div>
+              <label for="cntMessage" class="block text-xs font-semibold text-muted mb-1" data-i18n="cf_msg">Message *</label>
+              <textarea id="cntMessage" required rows="3" placeholder="Tell us your preferred location, budget, or property reference..." class="w-full p-3 rounded-xl border border-stone-200 bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm inline-flex items-center gap-2 transition-colors">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span data-i18n="cf_submit">Request Callback</span>
+            </button>
+            <div id="contactSuccess" class="hidden p-3.5 rounded-xl bg-brand-50 border border-brand-200 text-sm text-brand-800 font-medium"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-900 text-brand-100/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="font-bold text-white text-base">Rabbco Realtors Pvt. Ltd.</div>
+        <p class="text-xs text-brand-200/70 mt-1" data-i18n="footer_tag">Trusted buying &amp; selling of houses, flats, and land across Patna &amp; Bihar.</p>
+      </div>
+      <div class="flex flex-wrap gap-5 text-xs font-medium">
+        <a href="#properties" class="hover:text-white transition-colors" data-i18n="nav_properties">Properties</a>
+        <a href="#sell" class="hover:text-white transition-colors" data-i18n="nav_sell">Sell Property</a>
+        <a href="#calculator" class="hover:text-white transition-colors" data-i18n="nav_calc">EMI Calculator</a>
+        <a href="#contact" class="hover:text-white transition-colors" data-i18n="nav_contact">Contact</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-5 border-t border-white/10 text-[11px] text-brand-200/60 flex flex-col sm:flex-row justify-between gap-2">
+      <span>© 2026 Rabbco Realtors Pvt. Ltd..</span>
+      <span data-i18n="footer_demo">Preview site with sample listings.</span>
+    </div>
+  </footer>
+
+  <!-- Property Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div id="modalHero" class="relative h-52 sm:h-60 w-full overflow-hidden rounded-t-2xl"></div>
+      <div class="p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div id="modalBadges" class="flex flex-wrap gap-2 mb-2"></div>
+            <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-ink"></h3>
+            <p id="modalLocation" class="text-sm text-muted flex items-center gap-1 mt-1"></p>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="modalPrice" class="text-xl sm:text-2xl font-extrabold text-brand-700"></div>
+            <div id="modalPricePerSqft" class="text-xs text-muted mt-0.5"></div>
+          </div>
+        </div>
+
+        <div id="modalSpecs" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 p-3.5 rounded-xl bg-surface border border-stone-200 text-xs"></div>
+
+        <p id="modalDesc" class="text-sm text-ink/90 mt-4 leading-relaxed"></p>
+
+        <div id="modalHighlights" class="flex flex-wrap gap-2 mt-4"></div>
+
+        <div class="mt-6 pt-5 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="modalSaveBtn" type="button" class="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-semibold text-ink hover:bg-stone-100 inline-flex items-center gap-1.5 transition-colors"></button>
+            <button id="modalShareBtn" type="button" class="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-semibold text-ink hover:bg-stone-100 inline-flex items-center gap-1.5 transition-colors">
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <span data-i18n="btn_copy_info">Copy Info</span>
+            </button>
+          </div>
+          <button id="modalVisitBtn" type="button" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span data-i18n="btn_book_visit">Schedule Site Visit</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortlist Slide-Over Drawer -->
+  <div id="shortlistDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/45" role="dialog" aria-modal="true" aria-label="Saved properties">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-ink" data-i18n="drawer_title">Saved Properties</h3>
+          <p id="drawerSubtitle" class="text-xs text-muted">0 shortlisted</p>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="p-2 rounded-lg hover:bg-stone-100 text-ink" aria-label="Close saved drawer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="drawerBody" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div class="p-4 border-t border-stone-200 bg-surface space-y-2">
+        <button id="inquireShortlistBtn" type="button" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold transition-colors" data-i18n="drawer_inquire">Inquire About Shortlist</button>
+        <button id="clearShortlistBtn" type="button" class="w-full py-2 rounded-xl text-xs font-semibold text-muted hover:text-red-600 transition-colors" data-i18n="drawer_clear">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-ink text-white text-sm font-medium shadow-xl flex items-center gap-2"></div>
+
+  <script>
+    // ---------- Translations ----------
+    const I18N = {
+      en: {
+        nav_home: 'Home',
+        nav_properties: 'Properties',
+        nav_sell: 'Sell Property',
+        nav_services: 'Services',
+        nav_calc: 'EMI Calculator',
+        nav_contact: 'Contact',
+        nav_saved: 'Saved',
+        hero_badge: 'Rabbco Realtors Pvt. Ltd. • Patna & Bihar',
+        hero_title: 'Buy & Sell Houses, Flats and Land With Clarity.',
+        hero_subtitle: 'Direct property listings for independent houses, ready-to-move apartments, and clear-title residential plots — backed by transparent paperwork and guided site visits.',
+        mode_buy: 'Buy Property',
+        mode_sell: 'Sell Property',
+        label_type: 'Property Type',
+        label_location: 'Location',
+        label_budget: 'Budget',
+        opt_all_types: 'All Types',
+        opt_house: 'House / Villa',
+        opt_flat: 'Flat / Apartment',
+        opt_land: 'Land / Plot',
+        opt_all_loc: 'All Locations',
+        opt_any_budget: 'Any Budget',
+        opt_b1: 'Under ₹40 Lakh',
+        opt_b2: '₹40L – ₹80L',
+        opt_b3: '₹80L – ₹1.5 Cr',
+        opt_b4: 'Above ₹1.5 Cr',
+        btn_search: 'Search Properties',
+        pillar_1: 'Title & Document Verification',
+        pillar_2: 'Direct Buyer–Seller Deals',
+        pillar_3: 'Guided Site Visits & Registry',
+        sec_prop_kicker: 'Featured Inventory',
+        sec_prop_title: 'Explore Houses, Flats & Land',
+        sec_prop_note: 'Sample listings shown for preview — replace with live Rabbco Realtors inventory anytime.',
+        sort_featured: 'Sort: Featured',
+        sort_asc: 'Price: Low to High',
+        sort_desc: 'Price: High to Low',
+        sort_area: 'Area: Largest First',
+        tab_all: 'All Properties',
+        tab_house: 'Houses',
+        tab_flat: 'Flats',
+        tab_land: 'Land & Plots',
+        btn_reset: 'Reset filters',
+        empty_title: 'No matching properties found',
+        empty_desc: 'Try changing your location, budget, or property type filter.',
+        btn_show_all: 'Show All Properties',
+        sell_kicker: 'For Property Owners',
+        sell_title: 'Sell Your House, Flat or Land Faster',
+        sell_desc: 'List your property with Rabbco Realtors Pvt. Ltd. to reach genuine buyers. Share the basic details below to add your property directly to this listing board and connect with our team.',
+        sell_step1_t: 'Clean Presentation',
+        sell_step1_d: 'Clear area, facing, price, and ownership details attract serious inquiries.',
+        sell_step2_t: 'Verified Buyer Visits',
+        sell_step2_d: 'We schedule appointments only with interested, pre-screened buyers.',
+        sell_step3_t: 'Smooth Documentation',
+        sell_step3_d: 'Support from sale agreement through registry and handover.',
+        sell_form_title: 'Submit Property Details',
+        sf_title: 'Property Title *',
+        sf_price: 'Expected Price (in ₹ Lakh) *',
+        sf_area: 'Total Area (sq. ft.) *',
+        sf_phone: 'Owner Phone *',
+        sf_desc: 'Key Details (BHK, facing, road width, etc.)',
+        sf_submit: 'Publish Listing',
+        sf_local_note: 'Added immediately to the catalog above for preview.',
+        sf_view_live: 'View Listing',
+        srv_kicker: 'What We Do',
+        srv_title: 'Complete Real Estate Support',
+        srv_1_t: 'Houses & Duplexes',
+        srv_1_d: 'Buy or sell independent homes, newly built duplexes, and family bungalows across established colonies.',
+        srv_2_t: 'Flats & Apartments',
+        srv_2_d: 'Ready-to-move 2BHK & 3BHK apartments and gated society flats with parking, lift, and security.',
+        srv_3_t: 'Land & Plots',
+        srv_3_d: 'Residential and investment plots with wide approach roads, clear demarcation, and verified boundaries.',
+        srv_4_t: 'Registry & Guidance',
+        srv_4_d: 'Step-by-step support for legal checks, sale deeds, stamp duty estimates, and mutation follow-ups.',
+        calc_kicker: 'Plan Your Budget',
+        calc_title: 'Home Loan EMI Calculator',
+        calc_desc: 'Estimate your monthly payment before booking a house, flat, or plot.',
+        calc_price: 'Property Price',
+        calc_down: 'Down Payment (%)',
+        calc_rate: 'Interest Rate (% p.a.)',
+        calc_tenure: 'Loan Tenure (Years)',
+        calc_monthly: 'Estimated Monthly EMI',
+        calc_approx: 'Indicative calculation; actual bank terms may vary.',
+        calc_principal: 'Principal',
+        calc_interest: 'Total Interest',
+        calc_loan_amt: 'Loan Amount',
+        calc_interest_out: 'Total Interest',
+        calc_total: 'Total Payable',
+        cnt_kicker: 'Get In Touch',
+        cnt_title: 'Talk to Rabbco Realtors Pvt. Ltd.',
+        cnt_desc: 'Looking to buy your next home, flat, or plot — or want a fair valuation to sell? Reach out to schedule a callback or site visit.',
+        cnt_office_lbl: 'Office Location',
+        cnt_phone_lbl: 'Phone / WhatsApp',
+        cnt_email_lbl: 'Email',
+        btn_copy: 'Copy',
+        cnt_form_title: 'Send an Inquiry',
+        cf_name: 'Full Name *',
+        cf_phone: 'Phone Number *',
+        cf_topic: 'I want to...',
+        cf_opt_buy: 'Buy a House, Flat or Land',
+        cf_opt_sell: 'Sell my Property',
+        cf_opt_visit: 'Schedule a Site Visit',
+        cf_opt_gen: 'General Consultation',
+        cf_msg: 'Message *',
+        cf_submit: 'Request Callback',
+        footer_tag: 'Trusted buying & selling of houses, flats, and land across Patna & Bihar.',
+        footer_demo: 'Preview site with sample listings.',
+        btn_details: 'View Details',
+        btn_save: 'Save',
+        btn_saved: 'Saved',
+        btn_copy_info: 'Copy Info',
+        btn_book_visit: 'Schedule Site Visit',
+        drawer_title: 'Saved Properties',
+        drawer_inquire: 'Inquire About Shortlist',
+        drawer_clear: 'Clear All',
+      },
+      hi: {
+        nav_home: 'होम',
+        nav_properties: 'प्रॉपर्टी',
+        nav_sell: 'प्रॉपर्टी बेचें',
+        nav_services: 'सेवाएं',
+        nav_calc: 'EMI कैलकुलेटर',
+        nav_contact: 'संपर्क',
+        nav_saved: 'सेव की गई',
+        hero_badge: 'रब्बको रिएल्टर्स प्रा. लि. • पटना एवं बिहार',
+        hero_title: 'मकान, फ्लैट और जमीन की भरोसेमंद खरीद-बिक्री।',
+        hero_subtitle: 'इंडिपेंडेंट मकान, रेडी-टू-मूव फ्लैट और क्लियर-टाइटल आवासीय प्लॉट की सीधी जानकारी — पारदर्शी कागजात और साइट विजिट सहयोग के साथ।',
+        mode_buy: 'प्रॉपर्टी खरीदें',
+        mode_sell: 'प्रॉपर्टी बेचें',
+        label_type: 'प्रॉपर्टी का प्रकार',
+        label_location: 'लोकेशन',
+        label_budget: 'बजट',
+        opt_all_types: 'सभी प्रकार',
+        opt_house: 'मकान / विला',
+        opt_flat: 'फ्लैट / अपार्टमेंट',
+        opt_land: 'जमीन / प्लॉट',
+        opt_all_loc: 'सभी लोकेशन',
+        opt_any_budget: 'कोई भी बजट',
+        opt_b1: '₹40 लाख से कम',
+        opt_b2: '₹40L – ₹80L',
+        opt_b3: '₹80L – ₹1.5 Cr',
+        opt_b4: '₹1.5 Cr से अधिक',
+        btn_search: 'प्रॉपर्टी खोजें',
+        pillar_1: 'कागजात व टाइटल जांच',
+        pillar_2: 'सीधी खरीद-बिक्री डील',
+        pillar_3: 'साइट विजिट व रजिस्ट्री सहयोग',
+        sec_prop_kicker: 'प्रमुख प्रॉपर्टी',
+        sec_prop_title: 'मकान, फ्लैट और जमीन देखें',
+        sec_prop_note: 'प्रीव्यू के लिए सैंपल लिस्टिंग दिखाई गई हैं — इन्हें कभी भी अपनी लाइव प्रॉपर्टी से बदला जा सकता है।',
+        sort_featured: 'क्रम: प्रमुख',
+        sort_asc: 'कीमत: कम से ज्यादा',
+        sort_desc: 'कीमत: ज्यादा से कम',
+        sort_area: 'क्षेत्रफल: सबसे बड़ा पहले',
+        tab_all: 'सभी प्रॉपर्टी',
+        tab_house: 'मकान',
+        tab_flat: 'फ्लैट',
+        tab_land: 'जमीन व प्लॉट',
+        btn_reset: 'फिल्टर हटाएं',
+        empty_title: 'कोई मिलती-जुलती प्रॉपर्टी नहीं मिली',
+        empty_desc: 'कृपया लोकेशन, बजट या प्रॉपर्टी प्रकार बदलकर दोबारा खोजें।',
+        btn_show_all: 'सभी प्रॉपर्टी दिखाएं',
+        sell_kicker: 'प्रॉपर्टी मालिकों के लिए',
+        sell_title: 'अपना मकान, फ्लैट या जमीन आसानी से बेचें',
+        sell_desc: 'सही खरीदारों तक पहुंचने के लिए रब्बको रिएल्टर्स प्रा. लि. पर अपनी प्रॉपर्टी लिस्ट करें। नीचे विवरण भरकर सीधे लिस्टिंग में जोड़ें।',
+        sell_step1_t: 'स्पष्ट जानकारी',
+        sell_step1_d: 'सही एरिया, फेसिंग और कीमत से गंभीर खरीदार संपर्क करते हैं।',
+        sell_step2_t: 'सत्यापित विजिट',
+        sell_step2_d: 'केवल इच्छुक खरीदारों के साथ ही साइट विजिट तय की जाती है।',
+        sell_step3_t: 'रजिस्ट्री सहायता',
+        sell_step3_d: 'एग्रीमेंट से रजिस्ट्री और हैंडओवर तक पूरा सहयोग।',
+        sell_form_title: 'प्रॉपर्टी का विवरण भरें',
+        sf_title: 'प्रॉपर्टी का नाम *',
+        sf_price: 'अपेक्षित कीमत (₹ लाख में) *',
+        sf_area: 'कुल क्षेत्रफल (वर्ग फुट) *',
+        sf_phone: 'मालिक का मोबाइल नंबर *',
+        sf_desc: 'अन्य जानकारी (BHK, फेसिंग, सड़क की चौड़ाई आदि)',
+        sf_submit: 'लिस्टिंग जोड़ें',
+        sf_local_note: 'प्रीव्यू के लिए यह तुरंत ऊपर सूची में जुड़ जाएगी।',
+        sf_view_live: 'लिस्टिंग देखें',
+        srv_kicker: 'हमारी सेवाएं',
+        srv_title: 'रियल एस्टेट में पूरा सहयोग',
+        srv_1_t: 'मकान और डुप्लेक्स',
+        srv_1_d: 'प्रमुख कॉलोनियों में स्वतंत्र मकान, डुप्लेक्स और पारिवारिक बंगलों की खरीद-बिक्री।',
+        srv_2_t: 'फ्लैट और अपार्टमेंट',
+        srv_2_d: 'पार्किंग, लिफ्ट और सुरक्षा के साथ रेडी-टू-मूव 2BHK व 3BHK फ्लैट।',
+        srv_3_t: 'जमीन और प्लॉट',
+        srv_3_d: 'चौड़ी सड़क, स्पष्ट सीमांकन और साफ कागजात वाले आवासीय व निवेश प्लॉट।',
+        srv_4_t: 'रजिस्ट्री व सलाह',
+        srv_4_d: 'कागजात जांच, सेल डीड, स्टाम्प ड्यूटी और दाखिल-खारिज में मार्गदर्शन।',
+        calc_kicker: 'बजट की योजना',
+        calc_title: 'होम लोन EMI कैलकुलेटर',
+        calc_desc: 'मकान, फ्लैट या प्लॉट लेने से पहले अपनी मासिक किस्त का अनुमान लगाएं।',
+        calc_price: 'प्रॉपर्टी की कीमत',
+        calc_down: 'डाउन पेमेंट (%)',
+        calc_rate: 'ब्याज दर (% वार्षिक)',
+        calc_tenure: 'लोन अवधि (वर्ष)',
+        calc_monthly: 'अनुमानित मासिक EMI',
+        calc_approx: 'यह केवल अनुमान है; बैंक की शर्तें अलग हो सकती हैं।',
+        calc_principal: 'मूलधन',
+        calc_interest: 'कुल ब्याज',
+        calc_loan_amt: 'लोन राशि',
+        calc_interest_out: 'कुल ब्याज',
+        calc_total: 'कुल देय राशि',
+        cnt_kicker: 'संपर्क करें',
+        cnt_title: 'रब्बको रिएल्टर्स प्रा. लि. से बात करें',
+        cnt_desc: 'मकान, फ्लैट या जमीन खरीदने या बेचने के लिए कॉल-बैक या साइट विजिट बुक करें।',
+        cnt_office_lbl: 'कार्यालय का पता',
+        cnt_phone_lbl: 'फोन / व्हाट्सएप',
+        cnt_email_lbl: 'ईमेल',
+        btn_copy: 'कॉपी करें',
+        cnt_form_title: 'पूछताछ भेजें',
+        cf_name: 'पूरा नाम *',
+        cf_phone: 'मोबाइल नंबर *',
+        cf_topic: 'मैं चाहता/चाहती हूँ...',
+        cf_opt_buy: 'मकान, फ्लैट या जमीन खरीदना',
+        cf_opt_sell: 'अपनी प्रॉपर्टी बेचना',
+        cf_opt_visit: 'साइट विजिट बुक करना',
+        cf_opt_gen: 'सामान्य जानकारी',
+        cf_msg: 'संदेश *',
+        cf_submit: 'कॉल-बैक अनुरोध भेजें',
+        footer_tag: 'पटना और बिहार में मकान, फ्लैट और जमीन की भरोसेमंद खरीद-बिक्री।',
+        footer_demo: 'यह प्रीव्यू वेबसाइट सैंपल लिस्टिंग के साथ है।',
+        btn_details: 'विवरण देखें',
+        btn_save: 'सेव करें',
+        btn_saved: 'सेव है',
+        btn_copy_info: 'जानकारी कॉपी',
+        btn_book_visit: 'साइट विजिट बुक करें',
+        drawer_title: 'सेव की गई प्रॉपर्टी',
+        drawer_inquire: 'इन प्रॉपर्टी के बारे में पूछें',
+        drawer_clear: 'सभी हटाएं',
+      }
+    };
+
+    // ---------- Initial Sample Listings ----------
+    const INITIAL_PROPERTIES = [
+      {
+        id: 'rr-101',
+        type: 'house',
+        title: '4BHK Modern Duplex House',
+        location: 'Bailey Road',
+        city: 'Patna',
+        priceLakh: 135,
+        areaSqft: 2200,
+        spec: '4 BHK • 3 Bath',
+        facing: 'East Facing',
+        status: 'Ready to Move',
+        ownership: 'Freehold',
+        description: 'Spacious newly constructed two-story independent duplex with covered car parking, modular kitchen, wide balcony, and 20 ft concrete approach road close to schools and metro corridor.',
+        highlights: ['Covered Parking', '20 ft Road', 'Modular Kitchen', 'Water Supply 24x7'],
+        theme: ['#0f4c3a', '#1b6b53', '#dca345'],
+        featuredRank: 1
+      },
+      {
+        id: 'rr-102',
+        type: 'flat',
+        title: '3BHK Gated Society Flat',
+        location: 'Danapur',
+        city: 'Patna',
+        priceLakh: 68,
+        areaSqft: 1520,
+        spec: '3 BHK • 2 Bath',
+        facing: 'North-East',
+        status: 'Ready to Move',
+        ownership: 'Freehold',
+        description: 'Sunlit corner apartment on the 4th floor with lift backup, reserved basement parking, CCTV security, children play area, and easy access to Danapur Cantt Road.',
+        highlights: ['Lift & Power Backup', 'Reserved Parking', 'CCTV Security', 'Gated Campus'],
+        theme: ['#1c3d5a', '#2c5f8a', '#e0a94d'],
+        featuredRank: 2
+      },
+      {
+        id: 'rr-103',
+        type: 'land',
+        title: 'Corner Residential Plot',
+        location: 'Bihta',
+        city: 'Patna',
+        priceLakh: 28,
+        areaSqft: 1800,
+        spec: '1.3 Kattha • Corner',
+        facing: 'East-South',
+        status: 'Clear Title',
+        ownership: 'Freehold Mutation',
+        description: 'Level rectangular corner plot in a fast-developing residential pocket near the Bihta highway corridor. Boundary marked with 25 ft main approach road.',
+        highlights: ['25 ft Approach Road', 'Immediate Registry', 'Electricity Nearby', 'Corner Plot'],
+        theme: ['#2d5a36', '#45804f', '#d9a441'],
+        featuredRank: 3
+      },
+      {
+        id: 'rr-104',
+        type: 'flat',
+        title: '2BHK Family Apartment',
+        location: 'Kankarbagh',
+        city: 'Patna',
+        priceLakh: 52,
+        areaSqft: 1120,
+        spec: '2 BHK • 2 Bath',
+        facing: 'East Facing',
+        status: 'Ready to Move',
+        ownership: 'Freehold',
+        description: 'Well-maintained resale flat near main Kankarbagh market and hospitals. Bright living room with street-facing balcony, dedicated parking slot, and low monthly maintenance.',
+        highlights: ['Prime Market Area', 'Near Hospital', 'Low Maintenance', 'Dedicated Parking'],
+        theme: ['#3b4a54', '#586d7a', '#dca345'],
+        featuredRank: 4
+      },
+      {
+        id: 'rr-105',
+        type: 'house',
+        title: '3BHK Independent Bungalow',
+        location: 'Phulwari Sharif',
+        city: 'Patna',
+        priceLakh: 78,
+        areaSqft: 1650,
+        spec: '3 BHK • 2 Bath',
+        facing: 'North Facing',
+        status: 'New Listing',
+        ownership: 'Freehold',
+        description: 'Calm single-story bungalow with open terrace suitable for future floor expansion, front lawn space, gated boundary wall, and peaceful residential neighborhood.',
+        highlights: ['Expansion Ready', 'Front Lawn', 'Gated Boundary', 'Borewell Installed'],
+        theme: ['#5a3d2e', '#7d5642', '#e0b05c'],
+        featuredRank: 5
+      },
+      {
+        id: 'rr-106',
+        type: 'land',
+        title: 'Investment Plot on Link Road',
+        location: 'Saguna More',
+        city: 'Patna',
+        priceLakh: 58,
+        areaSqft: 2400,
+        spec: '1.8 Kattha • Level',
+        facing: 'West Facing',
+        status: 'Clear Title',
+        ownership: 'Freehold',
+        description: 'High-appreciation residential plot within 10 minutes of Saguna More junction. Suitable for duplex construction or long-term family investment with verified chain of papers.',
+        highlights: ['30 ft Link Road', 'Verified Papers', 'High Growth Zone', 'Ready Possession'],
+        theme: ['#1d4f4f', '#2f7272', '#d69c3e'],
+        featuredRank: 6
+      },
+      {
+        id: 'rr-107',
+        type: 'flat',
+        title: '3BHK Premium Terrace Flat',
+        location: 'Boring Road',
+        city: 'Patna',
+        priceLakh: 112,
+        areaSqft: 1850,
+        spec: '3 BHK • 3 Bath',
+        facing: 'East Facing',
+        status: 'New Listing',
+        ownership: 'Freehold',
+        description: 'Boutique low-density apartment building on a quiet Boring Road lane. Wide attached terrace, Italian-style vitrified flooring, modular wardrobes, and dual elevator access.',
+        highlights: ['Attached Terrace', 'Low-Density Building', 'Dual Lift', 'Prime Locality'],
+        theme: ['#153e35', '#215c4f', '#e0ad52'],
+        featuredRank: 7
+      },
+      {
+        id: 'rr-108',
+        type: 'house',
+        title: '5BHK Spacious Corner House',
+        location: 'Rajendra Nagar',
+        city: 'Patna',
+        priceLakh: 185,
+        areaSqft: 3100,
+        spec: '5 BHK • 4 Bath',
+        facing: 'South-East',
+        status: 'Ready to Move',
+        ownership: 'Freehold',
+        description: 'Large joint-family residence near Rajendra Nagar park with two separate entrances, dual car porch, wide verandah, and direct connectivity to central Patna.',
+        highlights: ['Joint Family Home', 'Dual Car Porch', 'Near Park', 'Corner Access'],
+        theme: ['#2a3b47', '#3f5769', '#dca345'],
+        featuredRank: 8
+      }
+    ];
+
+    // ---------- State ----------
+    let lang = 'en';
+    let properties = [...INITIAL_PROPERTIES];
+    let savedIds = [];
+    try {
+      const stored = localStorage.getItem('rabbco_saved_ids');
+      if (stored) savedIds = JSON.parse(stored);
+    } catch (e) {
+      savedIds = [];
+    }
+
+    const filterState = {
+      type: 'all',
+      location: 'all',
+      budget: 'all',
+      keyword: '',
+      sort: 'featured'
+    };
+
+    let activeModalId = null;
+
+    // ---------- Helpers ----------
+    function formatPrice(lakh) {
+      if (lakh >= 100) {
+        const cr = lakh / 100;
+        return '₹' + (Number.isInteger(cr) ? cr : cr.toFixed(2).replace(/0$/, '')) + ' Cr';
+      }
+      return '₹' + (Number.isInteger(lakh) ? lakh : lakh.toFixed(1)) + ' Lakh';
+    }
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getCategoryLabel(type) {
+      if (lang === 'hi') {
+        if (type === 'house') return 'मकान';
+        if (type === 'flat') return 'फ्लैट';
+        return 'जमीन';
+      }
+      if (type === 'house') return 'House';
+      if (type === 'flat') return 'Flat';
+      return 'Land';
+    }
+
+    function buildPropertyArtwork(prop) {
+      const [c1, c2, acc] = prop.theme || ['#0f4c3a', '#1b6b53', '#dca345'];
+      const gradId = 'g_' + prop.id.replace(/[^a-zA-Z0-9]/g, '');
+      let motif = '';
+
+      if (prop.type === 'house') {
+        motif = `
+          <rect x="0" y="168" width="400" height="52" fill="rgba(0,0,0,0.22)" />
+          <path d="M90 170 L90 105 L195 52 L300 105 L300 170 Z" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+          <path d="M122 170 L122 115 L235 115 L235 170 Z" fill="rgba(255,255,255,0.18)" />
+          <rect x="138" y="128" width="28" height="22" rx="2" fill="${acc}" opacity="0.9"/>
+          <rect x="180" y="128" width="38" height="42" rx="2" fill="rgba(0,0,0,0.25)"/>
+          <rect x="250" y="118" width="32" height="26" rx="2" fill="rgba(255,255,255,0.75)"/>
+          <circle cx="58" cy="146" r="22" fill="rgba(255,255,255,0.14)"/>
+          <rect x="55" y="158" width="6" height="14" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="342" cy="142" r="26" fill="rgba(255,255,255,0.12)"/>
+          <rect x="339" y="156" width="6" height="16" fill="rgba(255,255,255,0.3)"/>
+          <line x1="20" y1="170" x2="380" y2="170" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+        `;
+      } else if (prop.type === 'flat') {
+        motif = `
+          <rect x="0" y="176" width="400" height="44" fill="rgba(0,0,0,0.22)" />
+          <rect x="108" y="42" width="110" height="134" rx="4" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+          <rect x="218" y="76" width="84" height="100" rx="4" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+          <rect x="124" y="58" width="22" height="18" rx="1.5" fill="${acc}" opacity="0.9"/>
+          <rect x="156" y="58" width="22" height="18" rx="1.5" fill="rgba(255,255,255,0.65)"/>
+          <rect x="188" y="58" width="18" height="18" rx="1.5" fill="rgba(255,255,255,0.45)"/>
+          <rect x="124" y="88" width="22" height="18" rx="1.5" fill="rgba(255,255,255,0.65)"/>
+          <rect x="156" y="88" width="22" height="18" rx="1.5" fill="${acc}" opacity="0.85"/>
+          <rect x="188" y="88" width="18" height="18" rx="1.5" fill="rgba(255,255,255,0.65)"/>
+          <rect x="124" y="118" width="22" height="18" rx="1.5" fill="rgba(255,255,255,0.5)"/>
+          <rect x="156" y="118" width="22" height="18" rx="1.5" fill="rgba(255,255,255,0.75)"/>
+          <rect x="188" y="118" width="18" height="18" rx="1.5" fill="${acc}" opacity="0.8"/>
+          <rect x="234" y="92" width="22" height="18" rx="1.5" fill="rgba(255,255,255,0.65)"/>
+          <rect x="266" y="92" width="20" height="18" rx="1.5" fill="${acc}" opacity="0.8"/>
+          <rect x="234" y="122" width="22" height="18" rx="1.5" fill="rgba(255,255,255,0.45)"/>
+          <rect x="266" y="122" width="20" height="18" rx="1.5" fill="rgba(255,255,255,0.65)"/>
+          <circle cx="72" cy="152" r="20" fill="rgba(255,255,255,0.13)"/>
+          <circle cx="336" cy="150" r="22" fill="rgba(255,255,255,0.13)"/>
+          <line x1="20" y1="176" x2="380" y2="176" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+        `;
+      } else {
+        motif = `
+          <polygon points="48,166 146,88 338,88 262,166" fill="rgba(255,255,255,0.12)" stroke="${acc}" stroke-width="2.5" stroke-dasharray="8 5"/>
+          <line x1="98" y1="126" x2="298" y2="126" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="158" y1="166" x2="236" y2="88" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <polygon points="0,180 400,180 400,220 0,220" fill="rgba(0,0,0,0.22)"/>
+          <line x1="0" y1="196" x2="400" y2="196" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-dasharray="16 12"/>
+          <circle cx="48" cy="166" r="5" fill="${acc}"/>
+          <circle cx="146" cy="88" r="5" fill="${acc}"/>
+          <circle cx="338" cy="88" r="5" fill="${acc}"/>
+          <circle cx="262" cy="166" r="5" fill="${acc}"/>
+          <circle cx="334" cy="138" r="16" fill="rgba(255,255,255,0.16)"/>
+          <circle cx="62" cy="108" r="14" fill="rgba(255,255,255,0.14)"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 400 220" class="w-full h-full object-cover block" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="220" fill="url(#${gradId})" />
+          <circle cx="340" cy="36" r="54" fill="rgba(255,255,255,0.06)" />
+          ${motif}
+        </svg>
+      `;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(lang === 'hi' ? 'कॉपी हो गया!' : 'Copied to clipboard!');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(lang === 'hi' ? 'कॉपी हो गया!' : 'Copied to clipboard!');
+      } catch (e) {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function persistSaved() {
+      try {
+        localStorage.setItem('rabbco_saved_ids', JSON.stringify(savedIds));
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    function toggleSave(id) {
+      const idx = savedIds.indexOf(id);
+      if (idx === -1) {
+        savedIds.push(id);
+        showToast(lang === 'hi' ? 'प्रॉपर्टी सेव की गई' : 'Saved to shortlist');
+      } else {
+        savedIds.splice(idx, 1);
+        showToast(lang === 'hi' ? 'शॉर्टलिस्ट से हटाया गया' : 'Removed from shortlist');
+      }
+      persistSaved();
+      updateShortlistUI();
+      renderListings();
+      if (activeModalId === id) {
+        updateModalSaveBtn(id);
+      }
+    }
+
+    function getFilteredProperties() {
+      return properties
+        .filter((p) => {
+          if (filterState.type !== 'all' && p.type !== filterState.type) return false;
+          if (filterState.location !== 'all' && p.location.toLowerCase() !== filterState.location.toLowerCase()) return false;
+          if (filterState.budget === 'under40' && p.priceLakh >= 40) return false;
+          if (filterState.budget === '40to80' && (p.priceLakh < 40 || p.priceLakh > 80)) return false;
+          if (filterState.budget === '80to150' && (p.priceLakh <= 80 || p.priceLakh > 150)) return false;
+          if (filterState.budget === 'over150' && p.priceLakh <= 150) return false;
+          if (filterState.keyword.trim() !== '') {
+            const q = filterState.keyword.trim().toLowerCase();
+            const hay = (p.title + ' ' + p.location + ' ' + p.spec + ' ' + p.type).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (filterState.sort === 'price_asc') return a.priceLakh - b.priceLakh;
+          if (filterState.sort === 'price_desc') return b.priceLakh - a.priceLakh;
+          if (filterState.sort === 'area_desc') return b.areaSqft - a.areaSqft;
+          return a.featuredRank - b.featuredRank;
+        });
+    }
+
+    // ---------- Rendering ----------
+    function renderListings() {
+      const grid = document.getElementById('listingsGrid');
+      const empty = document.getElementById('emptyState');
+      const countEl = document.getElementById('resultsCount');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      const filtered = getFilteredProperties();
+      const hasFilters = filterState.type !== 'all' || filterState.location !== 'all' || filterState.budget !== 'all' || filterState.keyword.trim() !== '';
+      resetBtn.classList.toggle('hidden', !hasFilters);
+
+      countEl.textContent = lang === 'hi'
+        ? `${filtered.length} प्रॉपर्टी दिखाई जा रही हैं`
+        : `Showing ${filtered.length} ${filtered.length === 1 ? 'property' : 'properties'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((p) => {
+        const isSaved = savedIds.includes(p.id);
+        const typeColor = p.type === 'house'
+          ? 'bg-brand-700 text-white'
+          : p.type === 'flat'
+            ? 'bg-brass-500 text-white'
+            : 'bg-emerald-800 text-white';
+        const priceSqft = Math.round((p.priceLakh * 100000) / p.areaSqft).toLocaleString('en-IN');
+        return `
+          <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden card-hover flex flex-col">
+            <div class="relative h-48 overflow-hidden cursor-pointer view-detail-trigger" data-id="${escapeHTML(p.id)}">
+              ${buildPropertyArtwork(p)}
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${typeColor}">${escapeHTML(getCategoryLabel(p.type))}</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-ink">${escapeHTML(p.status)}</span>
+              </div>
+              <button type="button" class="save-trigger absolute top-3 right-3 w-9 h-9 rounded-full ${isSaved ? 'bg-red-50 text-red-600' : 'bg-white/90 text-ink hover:bg-white'} flex items-center justify-center shadow-sm transition-colors" data-id="${escapeHTML(p.id)}" aria-label="Save property">
+                <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-red-600 text-red-600' : ''}"></i>
+              </button>
+              <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-xs text-white text-xs font-semibold">
+                ${p.areaSqft.toLocaleString('en-IN')} sq. ft.
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-ink text-base leading-snug cursor-pointer hover:text-brand-700 transition-colors view-detail-trigger" data-id="${escapeHTML(p.id)}">${escapeHTML(p.title)}</h3>
+                  <p class="text-xs text-muted mt-1 flex items-center gap-1">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-700"></i>
+                    ${escapeHTML(p.location)}, ${escapeHTML(p.city)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-3 border-t border-stone-100 flex items-baseline justify-between">
+                <div class="text-lg font-extrabold text-brand-700">${formatPrice(p.priceLakh)}</div>
+                <div class="text-[11px] font-medium text-muted">₹${priceSqft} / sq.ft.</div>
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between text-xs text-muted">
+                <span>${escapeHTML(p.spec)}</span>
+                <span>${escapeHTML(p.facing)}</span>
+              </div>
+
+              <div class="mt-4 pt-3 flex items-center gap-2">
+                <button type="button" class="view-detail-trigger flex-1 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition-colors" data-id="${escapeHTML(p.id)}">
+                  ${lang === 'hi' ? 'विवरण देखें' : 'View Details'}
+                </button>
+                <button type="button" class="quick-inquire-trigger px-3.5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition-colors" data-id="${escapeHTML(p.id)}">
+                  ${lang === 'hi' ? 'पूछताछ' : 'Inquire'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateFilterTabsUI() {
+      document.querySelectorAll('.filter-tab').forEach((btn) => {
+        const active = btn.dataset.filter === filterState.type;
+        btn.classList.toggle('bg-brand-700', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('border', !active);
+        btn.classList.toggle('border-stone-200', !active);
+        btn.classList.toggle('text-ink', !active);
+      });
+    }
+
+    function updateShortlistUI() {
+      document.getElementById('shortlistCount').textContent = savedIds.length;
+      const body = document.getElementById('drawerBody');
+      const sub = document.getElementById('drawerSubtitle');
+      const savedProps = properties.filter((p) => savedIds.includes(p.id));
+      sub.textContent = lang === 'hi' ? `${savedProps.length} प्रॉपर्टी सेव` : `${savedProps.length} shortlisted`;
+
+      if (savedProps.length === 0) {
+        body.innerHTML = `<div class="text-center py-12 px-4 text-sm text-muted">${lang === 'hi' ? 'अभी कोई प्रॉपर्टी सेव नहीं की गई है। किसी भी कार्ड पर दिल के आइकन पर क्लिक करें।' : 'No saved properties yet. Tap the heart icon on any listing to save it here.'}</div>`;
+        return;
+      }
+
+      body.innerHTML = savedProps.map((p) => `
+        <div class="flex gap-3 p-3 rounded-xl border border-stone-200 bg-white">
+          <div class="w-20 h-16 rounded-lg overflow-hidden shrink-0">${buildPropertyArtwork(p)}</div>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-bold text-ink truncate">${escapeHTML(p.title)}</div>
+            <div class="text-xs text-muted">${escapeHTML(p.location)} • ${formatPrice(p.priceLakh)}</div>
+            <div class="flex items-center gap-3 mt-1.5">
+              <button type="button" class="text-xs font-semibold text-brand-700 hover:underline view-detail-trigger" data-id="${escapeHTML(p.id)}">${lang === 'hi' ? 'देखें' : 'View'}</button>
+              <button type="button" class="text-xs font-semibold text-red-600 hover:underline remove-saved-trigger" data-id="${escapeHTML(p.id)}">${lang === 'hi' ? 'हटाएं' : 'Remove'}</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateModalSaveBtn(id) {
+      const btn = document.getElementById('modalSaveBtn');
+      const isSaved = savedIds.includes(id);
+      btn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-red-600 text-red-600' : ''}"></i><span>${isSaved ? (lang === 'hi' ? 'सेव है' : 'Saved') : (lang === 'hi' ? 'सेव करें' : 'Save')}</span>`;
+      lucide.createIcons();
+    }
+
+    function openDetailModal(id) {
+      const prop = properties.find((p) => p.id === id);
+      if (!prop) return;
+      activeModalId = id;
+      document.getElementById('modalHero').innerHTML = buildPropertyArtwork(prop) +
+        `<button type="button" id="closeModalBtn" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 text-ink flex items-center justify-center shadow hover:bg-white transition-colors" aria-label="Close modal"><i data-lucide="x" class="w-5 h-5"></i></button>`;
+
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-700 text-white">${escapeHTML(getCategoryLabel(prop.type))}</span>
+        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-100 text-ink">${escapeHTML(prop.status)}</span>
+      `;
+      document.getElementById('modalTitle').textContent = prop.title;
+      document.getElementById('modalLocation').innerHTML = `<i data-lucide="map-pin" class="w-4 h-4 text-brand-700"></i> ${escapeHTML(prop.location)}, ${escapeHTML(prop.city)}`;
+      document.getElementById('modalPrice').textContent = formatPrice(prop.priceLakh);
+      const pSqft = Math.round((prop.priceLakh * 100000) / prop.areaSqft).toLocaleString('en-IN');
+      document.getElementById('modalPricePerSqft').textContent = `₹${pSqft} / sq. ft.`;
+
+      document.getElementById('modalSpecs').innerHTML = `
+        <div><div class="text-muted">${lang === 'hi' ? 'क्षेत्रफल' : 'Area'}</div><div class="font-bold text-ink mt-0.5">${prop.areaSqft.toLocaleString('en-IN')} sq. ft.</div></div>
+        <div><div class="text-muted">${lang === 'hi' ? 'विवरण' : 'Configuration'}</div><div class="font-bold text-ink mt-0.5">${escapeHTML(prop.spec)}</div></div>
+        <div><div class="text-muted">${lang === 'hi' ? 'फेसिंग' : 'Facing'}</div><div class="font-bold text-ink mt-0.5">${escapeHTML(prop.facing)}</div></div>
+        <div><div class="text-muted">${lang === 'hi' ? 'स्वामित्व' : 'Ownership'}</div><div class="font-bold text-ink mt-0.5">${escapeHTML(prop.ownership)}</div></div>
+      `;
+
+      document.getElementById('modalDesc').textContent = prop.description;
+      document.getElementById('modalHighlights').innerHTML = prop.highlights
+        .map((h) => `<span class="px-3 py-1 rounded-lg bg-brand-50 text-brand-800 text-xs font-semibold">${escapeHTML(h)}</span>`)
+        .join('');
+
+      updateModalSaveBtn(id);
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      activeModalId = null;
+    }
+
+    function prefillContact(message, topic = 'visit') {
+      document.getElementById('cntTopic').value = topic;
+      document.getElementById('cntMessage').value = message;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('cntName').focus();
+    }
+
+    // ---------- EMI Calculator ----------
+    function updateCalculator() {
+      const price = Number(document.getElementById('calcPrice').value);
+      const downPct = Number(document.getElementById('calcDown').value);
+      const rateAnnual = Number(document.getElementById('calcRate').value);
+      const years = Number(document.getElementById('calcTenure').value);
+
+      const downAmt = (price * downPct) / 100;
+      const principal = price - downAmt;
+      const r = rateAnnual / 12 / 100;
+      const n = years * 12;
+
+      const emi = r === 0
+        ? principal / n
+        : (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const totalPayable = emi * n;
+      const totalInterest = Math.max(0, totalPayable - principal);
+
+      document.getElementById('calcPriceVal').textContent = formatINR(price);
+      document.getElementById('calcDownVal').textContent = `${downPct}% (${formatINR(downAmt)})`;
+      document.getElementById('calcRateVal').textContent = `${rateAnnual.toFixed(2)}%`;
+      document.getElementById('calcTenureVal').textContent = lang === 'hi' ? `${years} वर्ष` : `${years} yrs`;
+
+      document.getElementById('calcEmi').textContent = formatINR(emi);
+      document.getElementById('calcPrincipalOut').textContent = formatINR(principal);
+      document.getElementById('calcInterestOut').textContent = formatINR(totalInterest);
+      document.getElementById('calcTotalOut').textContent = formatINR(totalPayable);
+
+      const pPct = totalPayable > 0 ? Math.round((principal / totalPayable) * 100) : 50;
+      document.getElementById('principalBar').style.width = `${pPct}%`;
+      document.getElementById('interestBar').style.width = `${100 - pPct}%`;
+    }
+
+    // ---------- Language Switch ----------
+    function applyLanguage(newLang) {
+      lang = newLang;
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('keywordInput').placeholder = lang === 'hi' ? 'इलाका या नाम खोजें...' : 'Search area or title...';
+      document.getElementById('langToggle').textContent = lang === 'hi' ? 'English' : 'हिं / EN';
+      renderListings();
+      updateShortlistUI();
+      updateCalculator();
+    }
+
+    // ---------- Event Listeners ----------
+    document.getElementById('langToggle').addEventListener('click', () => {
+      applyLanguage(lang === 'en' ? 'hi' : 'en');
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    // Hero Buy / Sell mode
+    document.getElementById('modeBuyBtn').addEventListener('click', () => {
+      document.getElementById('modeBuyBtn').className = 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-brand-700 text-white transition-colors';
+      document.getElementById('modeSellBtn').className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-muted hover:bg-stone-100 transition-colors';
+    });
+
+    document.getElementById('modeSellBtn').addEventListener('click', () => {
+      document.getElementById('sell').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('sellTitle').focus();
+    });
+
+    // Hero Search
+    document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      filterState.type = document.getElementById('heroType').value;
+      filterState.location = document.getElementById('heroLocation').value;
+      filterState.budget = document.getElementById('heroBudget').value;
+      updateFilterTabsUI();
+      renderListings();
+      document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Category tabs
+    document.querySelectorAll('.filter-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterState.type = btn.dataset.filter;
+        document.getElementById('heroType').value = filterState.type;
+        updateFilterTabsUI();
+        renderListings();
+      });
+    });
+
+    // Keyword & sort
+    document.getElementById('keywordInput').addEventListener('input', (e) => {
+      filterState.keyword = e.target.value;
+      renderListings();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      filterState.sort = e.target.value;
+      renderListings();
+    });
+
+    function resetAllFilters() {
+      filterState.type = 'all';
+      filterState.location = 'all';
+      filterState.budget = 'all';
+      filterState.keyword = '';
+      document.getElementById('heroType').value = 'all';
+      document.getElementById('heroLocation').value = 'all';
+      document.getElementById('heroBudget').value = 'all';
+      document.getElementById('keywordInput').value = '';
+      updateFilterTabsUI();
+      renderListings();
+    }
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+    document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+    // Delegated clicks on Listings Grid & Shortlist Drawer
+    document.body.addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('.save-trigger');
+      if (saveBtn) {
+        e.stopPropagation();
+        toggleSave(saveBtn.dataset.id);
+        return;
+      }
+
+      const removeBtn = e.target.closest('.remove-saved-trigger');
+      if (removeBtn) {
+        toggleSave(removeBtn.dataset.id);
+        return;
+      }
+
+      const detailTrigger = e.target.closest('.view-detail-trigger');
+      if (detailTrigger) {
+        document.getElementById('shortlistDrawer').classList.add('hidden');
+        openDetailModal(detailTrigger.dataset.id);
+        return;
+      }
+
+      const inquireTrigger = e.target.closest('.quick-inquire-trigger');
+      if (inquireTrigger) {
+        const p = properties.find((x) => x.id === inquireTrigger.dataset.id);
+        if (p) {
+          prefillContact(`I am interested in "${p.title}" (${p.location}, ${formatPrice(p.priceLakh)}). Please share availability and site visit details.`);
+        }
+        return;
+      }
+
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy);
+      }
+    });
+
+    // Modal controls
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeDetailModal();
+    });
+
+    document.getElementById('modalSaveBtn').addEventListener('click', () => {
+      if (activeModalId) toggleSave(activeModalId);
+    });
+
+    document.getElementById('modalShareBtn').addEventListener('click', () => {
+      const p = properties.find((x) => x.id === activeModalId);
+      if (p) {
+        copyText(`${p.title} — ${p.location}, ${p.city} | ${formatPrice(p.priceLakh)} | ${p.areaSqft} sq.ft. | Rabbco Realtors Pvt. Ltd.`);
+      }
+    });
+
+    document.getElementById('modalVisitBtn').addEventListener('click', () => {
+      const p = properties.find((x) => x.id === activeModalId);
+      closeDetailModal();
+      if (p) {
+        prefillContact(`Please schedule a site visit for "${p.title}" at ${p.location} (${formatPrice(p.priceLakh)}).`);
+      }
+    });
+
+    // Shortlist Drawer controls
+    document.getElementById('shortlistBtn').addEventListener('click', () => {
+      updateShortlistUI();
+      document.getElementById('shortlistDrawer').classList.remove('hidden');
+    });
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => {
+      document.getElementById('shortlistDrawer').classList.add('hidden');
+    });
+
+    document.getElementById('shortlistDrawer').addEventListener('click', (e) => {
+      if (e.target.id === 'shortlistDrawer') {
+        document.getElementById('shortlistDrawer').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('clearShortlistBtn').addEventListener('click', () => {
+      savedIds = [];
+      persistSaved();
+      updateShortlistUI();
+      renderListings();
+    });
+
+    document.getElementById('inquireShortlistBtn').addEventListener('click', () => {
+      const savedProps = properties.filter((p) => savedIds.includes(p.id));
+      document.getElementById('shortlistDrawer').classList.add('hidden');
+      if (savedProps.length === 0) {
+        prefillContact('I would like help finding suitable houses, flats, or land.', 'buy');
+      } else {
+        const names = savedProps.map((p) => `${p.title} (${p.location})`).join(', ');
+        prefillContact(`I would like details and site visits for my shortlisted properties: ${names}.`, 'buy');
+      }
+    });
+
+    // Sell Property Form -> dynamically adds to live listings!
+    document.getElementById('sellPropertyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('sellTitle').value.trim();
+      const type = document.getElementById('sellType').value;
+      const locRaw = document.getElementById('sellLocation').value.trim();
+      const priceLakh = Number(document.getElementById('sellPrice').value);
+      const areaSqft = Number(document.getElementById('sellArea').value);
+      const phone = document.getElementById('sellPhone').value.trim();
+      const desc = document.getElementById('sellDesc').value.trim();
+
+      if (!title || !locRaw || priceLakh <= 0 || areaSqft <= 0 || !phone) return;
+
+      const themeMap = {
+        house: ['#144c3a', '#236e56', '#e0a94d'],
+        flat: ['#264653', '#3b6a7c', '#dca345'],
+        land: ['#2d5a36', '#4a8554', '#e0b05c']
+      };
+
+      const newProp = {
+        id: 'rr-owner-' + Date.now(),
+        type,
+        title,
+        location: locRaw.split(',')[0].trim(),
+        city: 'Patna',
+        priceLakh,
+        areaSqft,
+        spec: type === 'land' ? 'Owner Listed Plot' : 'Owner Listed',
+        facing: 'Verify on Visit',
+        status: 'Listed by Owner',
+        ownership: 'Freehold',
+        description: desc || `Owner-submitted ${getCategoryLabel(type).toLowerCase()} listing in ${locRaw}. Contact Rabbco Realtors Pvt. Ltd. to arrange a site visit.`,
+        highlights: ['Direct Owner Listing', 'Contact Verified', 'Site Visit Available'],
+        theme: themeMap[type] || themeMap.house,
+        featuredRank: 0
+      };
+
+      properties.unshift(newProp);
+      // Reset filters so owner immediately sees it
+      resetAllFilters();
+
+      const confirmBox = document.getElementById('sellConfirmation');
+      document.getElementById('sellConfirmText').textContent = lang === 'hi'
+        ? `"${title}" लिस्टिंग जोड़ दी गई है!`
+        : `"${title}" has been added to the catalog!`;
+      confirmBox.classList.remove('hidden');
+      e.target.reset();
+      showToast(lang === 'hi' ? 'आपकी प्रॉपर्टी लिस्ट हो गई!' : 'Your property is now listed!');
+    });
+
+    // Contact Form
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cntName').value.trim();
+      const topic = document.getElementById('cntTopic').value;
+      if (!name) return;
+      const box = document.getElementById('contactSuccess');
+      box.textContent = lang === 'hi'
+        ? `धन्यवाद ${name}! आपका (${topic}) अनुरोध दर्ज कर लिया गया है। यह प्रीव्यू वेबसाइट है — लाइव साइट पर यह सीधे आपकी टीम को भेजा जाएगा।`
+        : `Thank you, ${name}! Your ${topic} inquiry has been captured in this preview. Connect your email/WhatsApp number to receive live leads.`;
+      box.classList.remove('hidden');
+      e.target.reset();
+      showToast(lang === 'hi' ? 'अनुरोध दर्ज किया गया' : 'Inquiry submitted');
+    });
+
+    // EMI sliders
+    ['calcPrice', 'calcDown', 'calcRate', 'calcTenure'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateCalculator);
+    });
+
+    // Escape key closes modal/drawer
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        document.getElementById('shortlistDrawer').classList.add('hidden');
+      }
+    });
+
+    // ---------- Init ----------
+    renderListings();
+    updateShortlistUI();
+    updateCalculator();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
